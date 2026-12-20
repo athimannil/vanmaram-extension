@@ -9,7 +9,7 @@
     "build:chrome": "vite build --mode=chrome",
     "build:firefox": "vite build --mode=firefox",
     "build:edge": "vite build --mode=edge",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test --experimental-strip-types src/popup/language.spec.ts"
   },
   "repository": {
     "type": "git",
