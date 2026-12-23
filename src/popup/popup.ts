@@ -1,9 +1,13 @@
-interface ImportMetaEnv {
-  readonly VITE_API_URL?: string;
-}
+import { apiLanguage } from './language';
 
-interface ImportMeta {
-  readonly env: ImportMetaEnv;
+declare global {
+  interface ImportMetaEnv {
+    readonly VITE_API_URL?: string;
+  }
+
+  interface ImportMeta {
+    readonly env: ImportMetaEnv;
+  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -66,11 +70,9 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const isEnglish = /^[a-zA-Z0-9\s]+$/.test(query);
-
     try {
       const response = await fetch(
-        `${API_URL}/meaning/${isEnglish ? 'english' : 'malayalam'}/${encodeURIComponent(query)}`
+        `${API_URL}/meaning/${apiLanguage(query)}/${encodeURIComponent(query)}`
       );
 
       if (!response.ok) {
