@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const results = document.getElementById('search-result') as HTMLUListElement;
 
   const API_URL =
-    import.meta.env.VITE_API_URL || 'https://beta.vanmaram.com/api';
+    import.meta.env.VITE_API_URL || 'https://www.vanmaram.com/api';
 
   function clearResults() {
     while (results.firstChild) {

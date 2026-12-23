@@ -6,6 +6,6 @@ const MALAYALAM_SCRIPT = /[\u0D00-\u0D7F]/;
 export const isMalayalam = (text: string): boolean =>
   MALAYALAM_SCRIPT.test(text);
 
-/** Language name for the API path: "en" or "ml". */
-export const apiLanguage = (text: string): 'en' | 'ml' =>
-  isMalayalam(text) ? 'ml' : 'en';
+/** Language name for the API path: "english" or "malayalam". */
+export const apiLanguage = (text: string): 'english' | 'malayalam' =>
+  isMalayalam(text) ? 'malayalam' : 'english';
