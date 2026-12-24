@@ -57,6 +57,8 @@ All browsers share the same code. Only the manifest and a few build settings dif
 | `manifest/<browser>.json` | Settings for one browser only. Today Firefox and Safari have one |
 | `public/`                 | The logo and icons                                               |
 | `scripts/release.mjs`     | Makes the files for the stores                                   |
+| `docs/publishing.md`      | What each store asks for                                         |
+| `AGENTS.md`               | Rules and checks for AI assistants. `CLAUDE.md` points to it     |
 
 - The version is set only in `package.json`. The build copies it into every manifest.
 - The Opera build is not minified, because Opera's reviewers must be able to read the code.
@@ -80,7 +82,11 @@ All browsers share the same code. Only the manifest and a few build settings dif
 
 The command stops if there are uncommitted changes. It needs `zip`, which macOS and most Linux systems have.
 
+What each store asks for is in [docs/publishing.md](docs/publishing.md).
+
 ## Contributing
+
+The rules of the code, and the reasons for them, are in [AGENTS.md](AGENTS.md). It is written for AI assistants and is useful for people too.
 
 1. Fork the repository.
 2. Create a branch: `git checkout -b my-change`
