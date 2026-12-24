@@ -1,0 +1,9 @@
+{
+  "author": "Muhammed Athimannil",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "vanmaram-extension@athimannil.com",
+      "strict_min_version": "109.0"
+    }
+  }
+}

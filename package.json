@@ -9,6 +9,7 @@
     "build:chrome": "vite build --mode=chrome",
     "build:firefox": "vite build --mode=firefox",
     "build:edge": "vite build --mode=edge",
+    "release": "node scripts/release.mjs",
     "test": "node --test --experimental-strip-types src/popup/language.spec.ts"
   },
   "repository": {

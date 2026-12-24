@@ -73,7 +73,18 @@ After loading, click on the extension icon in the toolbar to open the popup and 
   npm run build:firefox
   npm run build:edge
   ```
+- The manifest is built from `manifest/shared.json` and the version in `package.json`. Settings for one browser only go in `manifest/<browser>.json`; today only Firefox has one.
 - After building, follow the "Usage" instructions to load the unpacked extension in your browser for testing.
+
+## Release
+
+1. Raise the version, without creating a tag: `npm version 2.8.0 --no-git-tag-version`
+2. Commit the change.
+3. Run `npm run release`. It runs the tests, builds every browser and puts these files in `release/`:
+   - one zip each for the Chrome, Edge and Firefox stores
+   - a zip with the source code, which Firefox asks for because the code is bundled
+
+The command needs `zip`, which macOS and most Linux systems have.
 
 ## Contributing
 
