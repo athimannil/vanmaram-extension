@@ -1,7 +1,7 @@
 {
   "name": "Malayalam Dictionary",
   "description": "A browser extension for Vanmaram Dictionary",
-  "version": "2.6.3",
+  "version": "2.7.0",
   "manifest_version": 3,
   "author": {
     "name": "Muhammed Athimannil",
@@ -14,7 +14,6 @@
     "128": "icons/icon-128.png"
   },
   "homepage_url": "https://www.vanmaram.com",
-  "host_permissions": ["https://www.vanmaram.com/api/*"],
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self';"
   },
