@@ -10,83 +10,100 @@ declare global {
   }
 }
 
+const API_URL = import.meta.env.VITE_API_URL || 'https://www.vanmaram.com/api';
+
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('search-form') as HTMLFormElement;
   const input = document.getElementById('search-input') as HTMLInputElement;
-  const results = document.getElementById('search-result') as HTMLUListElement;
+  const result = document.getElementById('result') as HTMLElement;
 
-  const API_URL =
-    import.meta.env.VITE_API_URL || 'https://www.vanmaram.com/api';
+  // Counts the searches, so a slow answer cannot replace a newer one
+  let latest = 0;
 
-  function clearResults() {
-    while (results.firstChild) {
-      results.removeChild(results.firstChild);
-    }
+  function createElement<K extends keyof HTMLElementTagNameMap>(
+    tag: K,
+    className: string,
+    text = '',
+    lang = ''
+  ): HTMLElementTagNameMap[K] {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (lang) element.lang = lang;
+    element.textContent = text;
+    return element;
   }
 
-  function createListItem(
-    text: string,
-    isLink = false,
-    href = ''
-  ): HTMLLIElement {
-    const li = document.createElement('li');
-    if (isLink) {
-      const a = document.createElement('a');
-      a.textContent = text;
-      a.href = href;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      li.appendChild(a);
-    } else {
-      li.textContent = text;
-    }
-    return li;
+  function show(element: HTMLElement) {
+    result.replaceChildren(element);
+    result.scrollTop = 0;
   }
 
-  function displayResults(meanings: string[], sourceUrl?: string) {
-    clearResults();
+  function showMessage(text: string) {
+    show(createElement('p', 'message', text));
+  }
 
-    meanings.forEach((meaning) => {
-      results.appendChild(createListItem(meaning));
-    });
+  function showMeanings(word: string, meanings: string[], sourceUrl?: string) {
+    const isEnglish = apiLanguage(word) === 'english';
+    const card = createElement('section', 'card');
+    const list = createElement('ul', 'meanings');
+
+    list.lang = isEnglish ? 'ml' : 'en';
+    list.append(...meanings.map((meaning) => createElement('li', '', meaning)));
+    card.append(
+      createElement('h2', 'word', word, isEnglish ? 'en' : 'ml'),
+      createElement(
+        'p',
+        'direction',
+        `Meaning in ${isEnglish ? 'Malayalam' : 'English'}`
+      ),
+      list
+    );
 
     if (sourceUrl) {
-      results.appendChild(createListItem('കൂടുതല്‍ >>', true, sourceUrl));
+      const link = createElement('a', 'more', 'കൂടുതൽ »', 'ml');
+      link.href = sourceUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.title = 'See this word on www.vanmaram.com';
+      card.append(link);
     }
-  }
 
-  function displayError(message: string) {
-    clearResults();
-    results.appendChild(createListItem(`Error: ${message}`));
+    show(card);
   }
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const query = input.value.trim();
+    const search = ++latest;
 
     if (!query) {
-      clearResults();
-      results.appendChild(createListItem('Please enter a search term.'));
+      showMessage('Please enter a search term.');
       return;
     }
+
+    showMessage('Searching…');
 
     try {
       const response = await fetch(
         `${API_URL}/meaning/${apiLanguage(query)}/${encodeURIComponent(query)}`
       );
 
-      if (!response.ok) {
-        if (response.status === 404) {
-          throw new Error('No meaning found for this word.');
-        } else {
-          throw new Error('Something went wrong. Please try again.');
-        }
+      if (!response.ok && response.status !== 404) {
+        throw new Error(`The server answered ${response.status}`);
       }
 
-      const data = await response.json();
-      displayResults(data.meaning, data.source);
-    } catch (error: any) {
-      displayError(error.message);
+      const data = response.ok ? await response.json() : null;
+      if (search !== latest) return;
+
+      if (data) {
+        showMeanings(query, data.meaning, data.source);
+      } else {
+        showMessage('No meaning found for this word.');
+      }
+    } catch {
+      if (search === latest) {
+        showMessage('Something went wrong. Please try again.');
+      }
     }
   });
 });
