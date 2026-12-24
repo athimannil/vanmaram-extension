@@ -1,21 +1,28 @@
 /// <reference types="node" />
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
-import { copyFileSync, mkdirSync } from 'fs';
+import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 
-function manifestPlugin() {
+const readJson = (path: string) =>
+  JSON.parse(readFileSync(resolve(__dirname, path), 'utf8'));
+
+// Every browser gets manifest/shared.json with the version from package.json.
+// Settings in manifest/<browser>.json, if there is one, replace the shared ones.
+function manifestPlugin(browser: string) {
   return {
-    name: 'copy-manifest',
+    name: 'write-manifest',
     closeBundle() {
-      const mode =
-        process.env.MODE ||
-        process.env.npm_lifecycle_event?.split(':')[1] ||
-        'chrome';
-      const manifestSrc = resolve(__dirname, `manifest/manifest.${mode}.json`);
-      const manifestDest = resolve(__dirname, `dist/${mode}/manifest.json`);
-      mkdirSync(resolve(__dirname, `dist/${mode}`), { recursive: true });
-      copyFileSync(manifestSrc, manifestDest);
+      const own = `manifest/${browser}.json`;
+      const manifest = {
+        ...readJson('manifest/shared.json'),
+        version: readJson('package.json').version,
+        ...(existsSync(resolve(__dirname, own)) ? readJson(own) : {}),
+      };
+      writeFileSync(
+        resolve(__dirname, `dist/${browser}/manifest.json`),
+        `${JSON.stringify(manifest, null, 2)}\n`
+      );
     },
   };
 }
@@ -32,7 +39,7 @@ export default defineConfig(({ mode }) => ({
     },
   },
   plugins: [
-    manifestPlugin(),
+    manifestPlugin(mode),
     viteStaticCopy({
       targets: [
         {
