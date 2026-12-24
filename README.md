@@ -1,119 +1,93 @@
 # Vanmaram Extension
 
-## Overview
-
-The Vanmaram Extension is a browser extension designed to provide quick access to the Vanmaram Dictionary. It allows users to look up words (English to Malayalam and Malayalam to English) and get definitions directly from their browser.
-
-**Available on all major browsers:** Chrome Web Store, Firefox Add-ons, and Microsoft Edge Add-ons
+Look up words in the [Vanmaram dictionary](https://www.vanmaram.com) from your browser's toolbar, from English to Malayalam and from Malayalam to English.
 
 ## Features
 
-- 🔍 **Quick Word Lookup**: Instant English ↔ Malayalam translations
-- 🌐 **Multi-browser Support**: Works on Chrome, Edge, Firefox (also on Android), Opera and Safari
-- 🚀 **Fast API Integration**: Powered by Vanmaram Dictionary API
-- 🎯 **Smart Language Detection**: Automatically detects input language
-- 📱 **Responsive Design**: Clean, accessible popup interface in the design of www.vanmaram.com
-- 🌙 **Dark Mode**: Follows the setting of your device
+- **Both directions:** type an English or a Malayalam word. The extension detects the language.
+- **The same look as the website:** light and dark, following the setting of your device.
+- **Fits phones:** the popup fills the screen on Android and iPhone.
+- **Private:** the extension asks for no permissions. It sends only the word you look up to www.vanmaram.com. See the [privacy policy](https://www.vanmaram.com/privacy-policy).
 
-## Browser Compatibility
+## Supported browsers
 
-- **Chrome**: Version 88+ (Manifest V3 support)
-- **Firefox**: Version 109+ (Manifest V3 support)
-- **Edge**: Version 88+ (Manifest V3 support)
-- **Firefox for Android**: Version 120+
-- **Opera**: Version 74+ (Manifest V3 support), not in its store yet
-- **Safari** on Mac, iPhone and iPad: Version 15.4+, not in the App Store yet
+| Browser                     | From version | Where to get it                                                                                                         |
+| --------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Chrome                      | 88           | [Chrome Web Store](https://chromewebstore.google.com/detail/malayalam-dictionary/kbliaiapfnladddeljohhbgghelbdlbl)      |
+| Brave                       | 88           | The Chrome Web Store, same link                                                                                         |
+| Edge                        | 88           | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/malayalam-dictionary/aobohnohflkcnpbdgadegghhngdcmkan) |
+| Firefox                     | 109          | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/vanmaram-malayalam-dictionary/)                              |
+| Firefox for Android         | 120          | Not in the store yet                                                                                                    |
+| Opera                       | 74           | Not in the store yet                                                                                                    |
+| Safari on Mac, iPhone, iPad | 15.4         | Not in the App Store yet                                                                                                |
 
-## Installation
+Other browsers that install from the Chrome Web Store, such as Vivaldi, should work too. Chrome on Android does not support extensions.
 
-### Option 1: Install from Browser Stores (Recommended)
+## Build it yourself
 
-**Chrome Web Store:**
-[Install Malayalam Dictionary](https://chromewebstore.google.com/detail/malayalam-dictionary/kbliaiapfnladddeljohhbgghelbdlbl)
+You need [Node.js](https://nodejs.org) 22.6 or later.
 
-**Firefox Add-ons:**
-[Install Vanmaram Malayalam Dictionary](https://addons.mozilla.org/en-US/firefox/addon/vanmaram-malayalam-dictionary/)
+```bash
+git clone https://github.com/athimannil/vanmaram-extension.git
+cd vanmaram-extension
+npm install
+```
 
-**Microsoft Edge Add-ons:**
-[Install Malayalam Dictionary](https://microsoftedge.microsoft.com/addons/detail/malayalam-dictionary/aobohnohflkcnpbdgadegghhngdcmkan)
+Build for your browser, then load the result:
 
-### Option 2: Build from Source
+| Browser | Build                   | Load                                                                                                    |
+| ------- | ----------------------- | ------------------------------------------------------------------------------------------------------- |
+| Chrome  | `npm run build:chrome`  | `chrome://extensions`, turn on "Developer mode", "Load unpacked", choose `dist/chrome`                  |
+| Edge    | `npm run build:edge`    | `edge://extensions`, turn on "Developer mode", "Load unpacked", choose `dist/edge`                      |
+| Opera   | `npm run build:opera`   | `opera://extensions`, turn on "Developer mode", "Load unpacked", choose `dist/opera`                    |
+| Firefox | `npm run build:firefox` | `about:debugging#/runtime/this-firefox`, "Load Temporary Add-on", choose `dist/firefox/manifest.json`   |
+| Safari  | `npm run build:safari`  | On a Mac with Xcode, run `xcrun safari-web-extension-packager dist/safari`, then run the app it creates |
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/athimannil/vanmaram-extension.git
-   ```
-2. Navigate to the project directory:
-   ```bash
-   cd vanmaram-extension
-   ```
-3. Install the dependencies:
-   ```bash
-   npm install
-   ```
-
-## Usage
-
-First, you need to build the extension for your desired browser:
-
-- For Chrome: `npm run build:chrome`
-- For Firefox: `npm run build:firefox`
-- For Edge: `npm run build:edge`
-- For Opera: `npm run build:opera`
-- For Safari: `npm run build:safari`
-
-Then, load the extension in your browser:
-
-- For Chrome: Go to `chrome://extensions/`, enable "Developer mode", and click "Load unpacked". Select the `dist/chrome` directory.
-- For Firefox: Go to `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", and select the `dist/firefox/manifest.json` file.
-- For Edge: Go to `edge://extensions/`, enable "Developer mode", and click "Load unpacked". Select the `dist/edge` directory.
-- For Opera: Go to `opera://extensions/`, enable "Developer mode", and click "Load unpacked". Select the `dist/opera` directory.
-- For Safari: On a Mac with Xcode, run `xcrun safari-web-extension-packager dist/safari` and run the app it creates.
-
-After loading, click on the extension icon in the toolbar to open the popup and start using the dictionary.
+Click the extension's icon in the toolbar to open the popup.
 
 ## Development
 
-- To build the extension for a specific browser, use one of the following commands:
-  ```bash
-  npm run build:chrome
-  npm run build:firefox
-  npm run build:edge
-  npm run build:opera
-  npm run build:safari
-  ```
-- The manifest is built from `manifest/shared.json` and the version in `package.json`. Settings for one browser only go in `manifest/<browser>.json`; today Firefox and Safari have one.
+All browsers share the same code. Only the manifest and a few build settings differ.
+
+| Path                      | What it holds                                                    |
+| ------------------------- | ---------------------------------------------------------------- |
+| `src/popup/`              | The popup: page, style, search and language detection            |
+| `src/fonts/`              | The fonts, so that nothing is loaded from other servers          |
+| `manifest/shared.json`    | The manifest for every browser                                   |
+| `manifest/<browser>.json` | Settings for one browser only. Today Firefox and Safari have one |
+| `public/`                 | The logo and icons                                               |
+| `scripts/release.mjs`     | Makes the files for the stores                                   |
+
+- The version is set only in `package.json`. The build copies it into every manifest.
 - The Opera build is not minified, because Opera's reviewers must be able to read the code.
-- After building, follow the "Usage" instructions to load the unpacked extension in your browser for testing.
+- `npm test` runs the tests, and `npm run format` formats the code with Prettier.
+- To use another API while you develop, put `VITE_API_URL` in `src/.env.local`. It must allow requests from other origins. Remove it before a release.
 
 ## Release
 
-1. Raise the version, without creating a tag: `npm version 2.8.0 --no-git-tag-version`
+1. Raise the version, for example: `npm version 2.9.0 --no-git-tag-version`
 2. Commit the change.
 3. Run `npm run release`. It runs the tests, builds every browser and puts these files in `release/`:
-   - one zip each for the Chrome, Edge, Firefox and Opera stores
-   - a zip for Safari, to upload to the Safari web extension packager in App Store Connect
-   - a zip with the source code, which Firefox asks for because the code is bundled
 
-The command needs `zip`, which macOS and most Linux systems have.
+| File ends with            | Upload it to                                        |
+| ------------------------- | --------------------------------------------------- |
+| `-chrome.zip`             | Chrome Web Store                                    |
+| `-edge.zip`               | Edge Add-ons                                        |
+| `-firefox.zip`            | Firefox Add-ons, for computers and Android          |
+| `-source-for-firefox.zip` | Firefox Add-ons, when it asks for the source code   |
+| `-opera.zip`              | Opera add-ons                                       |
+| `-safari.zip`             | Safari Web Extension Packager, in App Store Connect |
+
+The command stops if there are uncommitted changes. It needs `zip`, which macOS and most Linux systems have.
 
 ## Contributing
 
-Contributions are welcome! Here's how you can help:
-
-1. **Fork the repository**
-2. **Create a feature branch**: `git checkout -b feature/amazing-feature`
-3. **Make your changes** and test them
-4. **Commit your changes**: `git commit -m 'Add amazing feature'`
-5. **Push to the branch**: `git push origin feature/amazing-feature`
-6. \*\*Open a Pull Request`
-
-### Development Guidelines
-
-- Use TypeScript for type safety
-- Follow the existing code style (ESLint + Prettier)
-- Test your changes across all supported browsers
+1. Fork the repository.
+2. Create a branch: `git checkout -b my-change`
+3. Make your change, then run `npm test` and `npm run format`.
+4. Try the extension in the browsers your change affects.
+5. Commit, push the branch and open a pull request.
 
 ## License
 
-This project is licensed under the ISC License (see `package.json` for details).
+ISC, see `package.json`. The Noto fonts have their own license, see `src/fonts/OFL.txt`.
