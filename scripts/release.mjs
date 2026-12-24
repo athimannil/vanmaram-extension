@@ -29,7 +29,7 @@ mkdirSync(out);
 
 run('npm', ['test']);
 
-for (const browser of ['chrome', 'edge', 'firefox']) {
+for (const browser of ['chrome', 'edge', 'firefox', 'opera', 'safari']) {
   run('npm', ['run', `build:${browser}`]);
   // -D leaves out folder entries, -X leaves out details of this computer
   run('zip', ['-qrDX', zipPath(browser), '.'], resolve(root, 'dist', browser));

@@ -60,6 +60,13 @@ body {
   line-height: 28px;
 }
 
+/* On phones the popup fills the screen or sheet it opens in. On computers it
+   needs the fixed size above, because the browser makes the window fit it. */
+.phone body {
+  width: 100%;
+  height: 100dvh;
+}
+
 .header {
   padding: 16px 16px 20px;
   background: var(--header);

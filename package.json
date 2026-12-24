@@ -1,6 +1,6 @@
 {
   "name": "vanmaram-extension",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "Browser extension for Vanmaram Dictionary",
   "main": "index.js",
   "scripts": {
@@ -9,6 +9,8 @@
     "build:chrome": "vite build --mode=chrome",
     "build:firefox": "vite build --mode=firefox",
     "build:edge": "vite build --mode=edge",
+    "build:opera": "vite build --mode=opera",
+    "build:safari": "vite build --mode=safari",
     "release": "node scripts/release.mjs",
     "test": "node --test --experimental-strip-types src/popup/language.spec.ts"
   },

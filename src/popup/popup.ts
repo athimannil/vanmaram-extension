@@ -12,6 +12,10 @@ declare global {
 
 const API_URL = import.meta.env.VITE_API_URL || 'https://www.vanmaram.com/api';
 
+if (/Android|iPhone/.test(navigator.userAgent)) {
+  document.documentElement.classList.add('phone');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('search-form') as HTMLFormElement;
   const input = document.getElementById('search-input') as HTMLInputElement;
