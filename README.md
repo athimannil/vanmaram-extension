@@ -9,7 +9,7 @@ The Vanmaram Extension is a browser extension designed to provide quick access t
 ## Features
 
 - 🔍 **Quick Word Lookup**: Instant English ↔ Malayalam translations
-- 🌐 **Multi-browser Support**: Works on Chrome, Firefox, and Edge
+- 🌐 **Multi-browser Support**: Works on Chrome, Edge, Firefox (also on Android), Opera and Safari
 - 🚀 **Fast API Integration**: Powered by Vanmaram Dictionary API
 - 🎯 **Smart Language Detection**: Automatically detects input language
 - 📱 **Responsive Design**: Clean, accessible popup interface in the design of www.vanmaram.com
@@ -20,6 +20,9 @@ The Vanmaram Extension is a browser extension designed to provide quick access t
 - **Chrome**: Version 88+ (Manifest V3 support)
 - **Firefox**: Version 109+ (Manifest V3 support)
 - **Edge**: Version 88+ (Manifest V3 support)
+- **Firefox for Android**: Version 120+
+- **Opera**: Version 74+ (Manifest V3 support), not in its store yet
+- **Safari** on Mac, iPhone and iPad: Version 15.4+, not in the App Store yet
 
 ## Installation
 
@@ -56,12 +59,16 @@ First, you need to build the extension for your desired browser:
 - For Chrome: `npm run build:chrome`
 - For Firefox: `npm run build:firefox`
 - For Edge: `npm run build:edge`
+- For Opera: `npm run build:opera`
+- For Safari: `npm run build:safari`
 
 Then, load the extension in your browser:
 
 - For Chrome: Go to `chrome://extensions/`, enable "Developer mode", and click "Load unpacked". Select the `dist/chrome` directory.
 - For Firefox: Go to `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", and select the `dist/firefox/manifest.json` file.
 - For Edge: Go to `edge://extensions/`, enable "Developer mode", and click "Load unpacked". Select the `dist/edge` directory.
+- For Opera: Go to `opera://extensions/`, enable "Developer mode", and click "Load unpacked". Select the `dist/opera` directory.
+- For Safari: On a Mac with Xcode, run `xcrun safari-web-extension-packager dist/safari` and run the app it creates.
 
 After loading, click on the extension icon in the toolbar to open the popup and start using the dictionary.
 
@@ -72,8 +79,11 @@ After loading, click on the extension icon in the toolbar to open the popup and 
   npm run build:chrome
   npm run build:firefox
   npm run build:edge
+  npm run build:opera
+  npm run build:safari
   ```
-- The manifest is built from `manifest/shared.json` and the version in `package.json`. Settings for one browser only go in `manifest/<browser>.json`; today only Firefox has one.
+- The manifest is built from `manifest/shared.json` and the version in `package.json`. Settings for one browser only go in `manifest/<browser>.json`; today Firefox and Safari have one.
+- The Opera build is not minified, because Opera's reviewers must be able to read the code.
 - After building, follow the "Usage" instructions to load the unpacked extension in your browser for testing.
 
 ## Release
@@ -81,7 +91,8 @@ After loading, click on the extension icon in the toolbar to open the popup and 
 1. Raise the version, without creating a tag: `npm version 2.8.0 --no-git-tag-version`
 2. Commit the change.
 3. Run `npm run release`. It runs the tests, builds every browser and puts these files in `release/`:
-   - one zip each for the Chrome, Edge and Firefox stores
+   - one zip each for the Chrome, Edge, Firefox and Opera stores
+   - a zip for Safari, to upload to the Safari web extension packager in App Store Connect
    - a zip with the source code, which Firefox asks for because the code is bundled
 
 The command needs `zip`, which macOS and most Linux systems have.

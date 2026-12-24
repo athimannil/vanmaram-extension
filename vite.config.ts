@@ -32,6 +32,8 @@ export default defineConfig(({ mode }) => ({
   build: {
     outDir: `../dist/${mode}`,
     emptyOutDir: true,
+    // Opera's reviewers do not accept minified code
+    minify: mode === 'opera' ? false : 'esbuild',
     rollupOptions: {
       input: {
         popup: resolve(__dirname, 'src/popup/popup.html'),
@@ -50,6 +52,15 @@ export default defineConfig(({ mode }) => ({
           src: resolve(__dirname, 'public/logo.svg'),
           dest: '.',
         },
+        // The App Store app gets its icon from the largest one
+        ...(mode === 'safari'
+          ? [
+              {
+                src: resolve(__dirname, 'public/safari-icons/*'),
+                dest: 'icons',
+              },
+            ]
+          : []),
       ],
     }),
   ],
