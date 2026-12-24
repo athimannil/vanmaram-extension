@@ -40,7 +40,7 @@ export default defineConfig(({ mode }) => ({
           dest: '.',
         },
         {
-          src: resolve(__dirname, 'public/home-logo.png'),
+          src: resolve(__dirname, 'public/logo.svg'),
           dest: '.',
         },
       ],

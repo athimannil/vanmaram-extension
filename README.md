@@ -12,7 +12,8 @@ The Vanmaram Extension is a browser extension designed to provide quick access t
 - 🌐 **Multi-browser Support**: Works on Chrome, Firefox, and Edge
 - 🚀 **Fast API Integration**: Powered by Vanmaram Dictionary API
 - 🎯 **Smart Language Detection**: Automatically detects input language
-- 📱 **Responsive Design**: Clean, accessible popup interface
+- 📱 **Responsive Design**: Clean, accessible popup interface in the design of www.vanmaram.com
+- 🌙 **Dark Mode**: Follows the setting of your device
 
 ## Browser Compatibility
 

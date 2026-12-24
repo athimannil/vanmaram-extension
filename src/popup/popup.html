@@ -1,32 +1,56 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
     <title>Vanmaram English Malayalam Dictionary</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
-  <body class="container">
-    <div class="logo">
-      <img src="/home-logo.png" alt="vanmaram logo" />
-    </div>
-    <div class="search">
-      <form id="search-form" class="search-form">
+  <body>
+    <header class="header">
+      <h1 class="logo">
+        <img
+          src="/logo.svg"
+          alt="Vanmaram English Malayalam Dictionary"
+          width="109"
+          height="36"
+        />
+      </h1>
+      <form id="search-form" class="search-form" role="search">
+        <svg
+          class="search-icon"
+          aria-hidden="true"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
         <input
           type="search"
           id="search-input"
+          inputmode="search"
+          aria-label="Search for an English or Malayalam word"
+          placeholder="mate, കാര്യം"
           autocomplete="off"
-          placeholder=""
+          autocapitalize="none"
+          autocorrect="off"
+          spellcheck="false"
+          autofocus
         />
-        <input type="submit" value="Search" />
+        <button type="submit">Search</button>
       </form>
-    </div>
-    <div class="result">
-      <ul id="search-result" class="search-result">
-        <!-- Search results will be populated here -->
-      </ul>
-      <ul class="search-suggestions">
-        <!-- Search suggestions will appear here -->
-      </ul>
-    </div>
+    </header>
+    <main id="result" class="result" aria-live="polite">
+      <p class="message">
+        Find the meaning of any word, in English or in Malayalam.
+      </p>
+    </main>
     <script type="module" src="./popup.ts"></script>
   </body>
 </html>
